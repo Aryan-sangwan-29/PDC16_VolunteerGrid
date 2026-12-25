@@ -1,6 +1,6 @@
 const state = {
   user: null,
-  view: 'landing', // landing | auth | events | inspect | my-apps | profile | manager-dash | create-event | manage-event
+  view: 'landing',
   authRole: 'volunteer',
   authMode: 'login',
   events: [],
@@ -136,29 +136,32 @@ function renderView() {
 
   if (!state.user && state.view !== 'auth') {
     root.innerHTML = `
-      <section class="hero">
-        <span class="pill pill-lime">⚡ Dual-Role Volunteer & Hiring Infrastructure</span>
+      <section class="hero-plain">
+        <span class="pill pill-lime">VolunteerGrid · Event & Hiring Network</span>
         <h1>Match talent to missions. <span>Unlock numbers</span> on mutual interest.</h1>
-        <p>
-          VolunteerGrid connects campus drives, NGOs, and event managers with high-intent volunteers.
-          Inspect full event briefs, mark interest, unlock phone numbers only after mutual confirmation,
-          hire top applicants, and track live task sheets with simple Completed / Not Completed checkboxes.
+        <p class="hero-copy">
+          VolunteerGrid connects campus drives, NGOs, and event teams with volunteers who actually show up.
+          Inspect full event briefs, mark interest, unlock phone numbers only after mutual confirmation, and track live task sheets.
         </p>
+        <p class="hero-copy">
+          Managers publish roles with mode, pay-scale, and headcount. Volunteers apply, get called after mutual interest, and toggle Completed / Not Completed tasks.
+        </p>
+        <hr class="hero-rule" />
         <div class="role-grid">
-          <div class="role-card">
-            <span class="pill pill-lime">Volunteer Portal</span>
-            <h3>Log in as a Volunteer</h3>
-            <p>Browse published events, inspect full briefs, mark Interested, track application status, and check off hired task sheets.</p>
-            <div class="card-actions">
+          <div class="role-box">
+            <span class="pill pill-lime">Volunteer</span>
+            <h2>Login as Volunteer</h2>
+            <p>Browse live events, inspect full briefs, mark Interested, check status, and update your hired task sheet.</p>
+            <div class="inline-actions">
               <button class="btn btn-lime" id="heroVolLogin">Login as Volunteer</button>
               <button class="btn btn-ghost" id="heroVolSignup">Create Account</button>
             </div>
           </div>
-          <div class="role-card manager">
-            <span class="pill pill-coral">Manager / Hirer Portal</span>
-            <h3>Log in as a Hirer or Manager</h3>
-            <p>Publish events with pay-scale & mode, review interested volunteers, exchange numbers, hire/reject, and assign live tasks.</p>
-            <div class="card-actions">
+          <div class="role-box">
+            <span class="pill pill-coral">Manager / Hirer</span>
+            <h2>Login as Hirer or Manager</h2>
+            <p>Publish event cards, review interested volunteers, exchange numbers, hire or reject, and assign tasks.</p>
+            <div class="inline-actions">
               <button class="btn btn-coral" id="heroMgrLogin">Login as Manager</button>
               <button class="btn btn-ghost" id="heroMgrSignup">Create Account</button>
             </div>
@@ -177,18 +180,19 @@ function renderView() {
     const isSignup = state.authMode === 'signup';
     const isManager = state.authRole === 'manager';
     root.innerHTML = `
-      <div class="panel">
-        <div class="section-head">
+      <div class="form-plain">
+        <div class="page-head">
           <div>
-            <span class="pill ${isManager ? 'pill-coral' : 'pill-lime'}">${isManager ? 'Manager / Hirer' : 'Volunteer'} Portal</span>
-            <h2 style="margin-top:8px;">${isSignup ? 'Create Account' : 'Welcome Back'}</h2>
+            <span class="pill ${isManager ? 'pill-coral' : 'pill-lime'}">${isManager ? 'Manager / Hirer' : 'Volunteer'}</span>
+            <h1 style="margin-top:8px;">${isSignup ? 'Create Account' : 'Log In'}</h1>
+            <p class="prose-block" style="margin:6px 0 0;">Enter your credentials to continue into the ${isManager ? 'hiring' : 'volunteer'} workspace.</p>
           </div>
           <button class="btn btn-ghost btn-sm" id="backLandingBtn">← Home</button>
         </div>
-        <div class="card-actions" style="margin-bottom:18px;">
+        <div class="inline-actions" style="margin-bottom:18px;">
           <button class="btn btn-sm ${!isManager ? 'btn-lime' : 'btn-ghost'}" id="switchVol">Volunteer</button>
           <button class="btn btn-sm ${isManager ? 'btn-coral' : 'btn-ghost'}" id="switchMgr">Manager / Hirer</button>
-          <button class="btn btn-sm btn-ghost" id="toggleAuthMode">${isSignup ? 'Already have an account? Login' : 'Need an account? Sign up'}</button>
+          <button class="btn btn-sm btn-ghost" id="toggleAuthMode">${isSignup ? 'Already registered? Login' : 'New here? Sign up'}</button>
         </div>
         <form id="authForm" class="form-grid">
           ${isSignup ? `
@@ -203,7 +207,7 @@ function renderView() {
           <div class="field"><label>Email</label><input name="email" type="email" required placeholder="you@example.com" /></div>
           <div class="field"><label>Password</label><input name="password" type="password" required minlength="6" placeholder="Min 6 characters" /></div>
           <div class="field full">
-            <button class="btn ${isManager ? 'btn-coral' : 'btn-lime'}" type="submit">${isSignup ? 'Create Account & Enter' : 'Login to Portal'}</button>
+            <button class="btn ${isManager ? 'btn-coral' : 'btn-lime'}" type="submit">${isSignup ? 'Create Account' : 'Login'}</button>
           </div>
         </form>
       </div>
@@ -233,12 +237,12 @@ function renderView() {
 
   if (state.view === 'events') {
     root.innerHTML = `
-      <div class="section-head">
+      <div class="page-head">
         <div>
-          <h2>Live Events & Opportunities</h2>
-          <p class="muted" style="margin:4px 0 0;">Click <strong>Inspect</strong> on any card to read the full brief and express interest.</p>
+          <h2>Live Events</h2>
+          <p class="prose-block" style="margin:6px 0 0;">Inspect any event card to read the full brief and express interest.</p>
         </div>
-        <div class="card-actions" style="margin:0;">
+        <div class="inline-actions" style="margin:0;">
           <input id="searchInput" value="${escapeHtml(state.search)}" placeholder="Search role, org, skill..." style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;" />
           <select id="modeSelect" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;">
             ${['All', 'On-site', 'Remote', 'Hybrid'].map((m) => `<option ${state.modeFilter === m ? 'selected' : ''}>${m}</option>`).join('')}
@@ -265,7 +269,7 @@ function renderView() {
               <button class="btn btn-lime btn-sm" data-inspect="${ev.id}">Inspect Event</button>
             </div>
           </article>
-        `).join('') : `<div class="card"><p class="muted" style="margin:0;">No events published yet. Switch to a Manager account to publish the first card.</p></div>`}
+        `).join('') : `<p class="muted">No events published yet. Switch to a Manager account to publish the first card.</p>`}
       </div>
     `;
     $('searchInput').oninput = (e) => { state.search = e.target.value; navigate('events'); };
@@ -281,70 +285,70 @@ function renderView() {
     const isVol = state.user.role === 'volunteer';
     const isOwnerManager = state.user.role === 'manager' && ev.manager_id === state.user.id;
     root.innerHTML = `
-      <div class="panel" style="max-width:860px;">
-        <div class="section-head">
+      <div class="form-plain">
+        <div class="page-head">
           <button class="btn btn-ghost btn-sm" id="backEventsBtn">← Back to Events</button>
           <div style="display:flex;gap:8px;">
             <span class="pill pill-cyan">${escapeHtml(ev.mode)}</span>
             <span class="pill pill-lime">${escapeHtml(ev.pay_scale)}</span>
           </div>
         </div>
-        <h2 style="margin:0 0 6px;font-size:1.85rem;">${escapeHtml(ev.title)}</h2>
-        <div class="meta-row" style="margin-bottom:16px;">
+        <h1 style="margin:0 0 8px;">${escapeHtml(ev.title)}</h1>
+        <div class="meta-row" style="margin-bottom:14px;">
           <span>🏢 <strong>${escapeHtml(ev.org_name)}</strong></span>
           <span>📍 ${escapeHtml(ev.location)}</span>
           <span>📅 ${escapeHtml(ev.event_date)}</span>
           <span>👥 ${ev.hired_count}/${ev.volunteers_needed} Hired</span>
         </div>
-        <p style="line-height:1.7;color:var(--text);">${escapeHtml(ev.description)}</p>
-        ${ev.timeline ? `<p class="muted"><strong>Timeline:</strong> ${escapeHtml(ev.timeline)}</p>` : ''}
-        ${ev.required_skills ? `<p class="muted"><strong>Required Skills:</strong> ${escapeHtml(ev.required_skills)}</p>` : ''}
+        <p class="prose-block" style="color:var(--text);">${escapeHtml(ev.description)}</p>
+        ${ev.timeline ? `<p class="prose-block"><strong>Timeline:</strong> ${escapeHtml(ev.timeline)}</p>` : ''}
+        ${ev.required_skills ? `<p class="prose-block"><strong>Required Skills:</strong> ${escapeHtml(ev.required_skills)}</p>` : ''}
 
-        <div class="card" style="background:var(--surface-2);margin-top:16px;">
-          <strong>Organizer Contact</strong>
-          ${ev.manager_phone
-            ? `<div class="pill pill-cyan">📞 ${escapeHtml(ev.manager_name)} · ${escapeHtml(ev.manager_phone)} (${escapeHtml(ev.manager_email)})</div>`
-            : `<span class="muted" style="font-size:0.9rem;">Phone number stays locked until mutual interest or hiring.</span>`}
-        </div>
+        <hr class="hero-rule" />
+        <h3>Organizer Contact</h3>
+        ${ev.manager_phone
+          ? `<div class="pill pill-cyan">📞 ${escapeHtml(ev.manager_name)} · ${escapeHtml(ev.manager_phone)} (${escapeHtml(ev.manager_email)})</div>`
+          : `<p class="prose-block" style="margin:4px 0 0;">Phone number stays locked until mutual interest or hiring.</p>`}
 
         ${isVol ? `
-          <div class="card" style="margin-top:16px;">
-            <strong>Express Interest</strong>
-            ${application ? `<div>Current Status: ${statusPill(application.status)}</div>` : ''}
-            <textarea id="interestNote" rows="2" placeholder="Optional note about your experience or arrival time..." style="background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px;">${escapeHtml(application?.note || '')}</textarea>
-            <div class="card-actions">
-              <button class="btn btn-lime" id="interestedBtn">${application ? 'Update Interest' : "I'm Interested"}</button>
-              <button class="btn btn-ghost" id="goMyAppsBtn">View My Applications</button>
-            </div>
+          <hr class="hero-rule" />
+          <h3>Express Interest</h3>
+          ${application ? `<div style="margin-bottom:10px;">Status: ${statusPill(application.status)}</div>` : ''}
+          <div class="field">
+            <label>Note (optional)</label>
+            <textarea id="interestNote" rows="2" placeholder="Share your experience or arrival time...">${escapeHtml(application?.note || '')}</textarea>
+          </div>
+          <div class="inline-actions">
+            <button class="btn btn-lime" id="interestedBtn">${application ? 'Update Interest' : "I'm Interested"}</button>
+            <button class="btn btn-ghost" id="goMyAppsBtn">View My Applications</button>
           </div>
         ` : ''}
 
         ${isOwnerManager ? `
-          <div class="card-actions" style="margin-top:16px;">
-            <button class="btn btn-coral" id="openManageBtn">Open Manager Roster & Task Sheet</button>
+          <div class="inline-actions" style="margin-top:18px;">
+            <button class="btn btn-coral" id="openManageBtn">Open Roster & Task Sheet</button>
           </div>
         ` : ''}
 
         ${tasks && tasks.length ? `
-          <div style="margin-top:24px;">
-            <h3>Event Task Sheet</h3>
-            <div class="task-list">
-              ${tasks.map((t) => `
-                <div class="task-row">
-                  <div>
-                    <strong>${escapeHtml(t.title)}</strong>
-                    ${t.description ? `<div class="muted" style="font-size:0.86rem;">${escapeHtml(t.description)}</div>` : ''}
-                    ${t.deadline ? `<div class="pill" style="margin-top:6px;">⏰ ${escapeHtml(t.deadline)}</div>` : ''}
-                  </div>
-                  ${isVol && application?.status === 'hired' ? `
-                    <label class="task-check">
-                      <input type="checkbox" data-task="${t.id}" ${t.completed ? 'checked' : ''} />
-                      <span>${t.completed ? 'Completed' : 'Not Completed'}</span>
-                    </label>
-                  ` : `<span class="pill">${t.completed_count ?? 0} completed</span>`}
+          <hr class="hero-rule" />
+          <h3>Event Task Sheet</h3>
+          <div class="task-list">
+            ${tasks.map((t) => `
+              <div class="task-row">
+                <div>
+                  <strong>${escapeHtml(t.title)}</strong>
+                  ${t.description ? `<div class="muted" style="font-size:0.86rem;">${escapeHtml(t.description)}</div>` : ''}
+                  ${t.deadline ? `<div class="pill" style="margin-top:6px;">⏰ ${escapeHtml(t.deadline)}</div>` : ''}
                 </div>
-              `).join('')}
-            </div>
+                ${isVol && application?.status === 'hired' ? `
+                  <label class="task-check">
+                    <input type="checkbox" data-task="${t.id}" ${t.completed ? 'checked' : ''} />
+                    <span>${t.completed ? 'Completed' : 'Not Completed'}</span>
+                  </label>
+                ` : `<span class="pill">${t.completed_count ?? 0} completed</span>`}
+              </div>
+            `).join('')}
           </div>
         ` : ''}
       </div>
@@ -385,8 +389,8 @@ function renderView() {
 
   if (state.view === 'my-apps') {
     root.innerHTML = `
-      <div class="section-head">
-        <h2>My Applications & Hired Events</h2>
+      <div class="page-head">
+        <h2>My Applications</h2>
         <button class="btn btn-lime btn-sm" id="browseMoreBtn">Browse Events</button>
       </div>
       <div class="grid-cards">
@@ -407,7 +411,7 @@ function renderView() {
               </button>
             </div>
           </article>
-        `).join('') : `<div class="card"><p class="muted" style="margin:0;">You haven't marked interest in any events yet.</p></div>`}
+        `).join('') : `<p class="muted">You haven't marked interest in any events yet.</p>`}
       </div>
     `;
     $('browseMoreBtn').onclick = () => navigate('events');
@@ -419,10 +423,10 @@ function renderView() {
 
   if (state.view === 'manager-dash') {
     root.innerHTML = `
-      <div class="section-head">
+      <div class="page-head">
         <div>
           <h2>My Published Events</h2>
-          <p class="muted" style="margin:4px 0 0;">Open any card to review interested volunteers, unlock numbers, hire/reject, and edit tasks.</p>
+          <p class="prose-block" style="margin:6px 0 0;">Open a card to review interested volunteers, unlock phone numbers, hire or reject, and edit tasks.</p>
         </div>
         <button class="btn btn-coral" id="dashCreateBtn">+ Publish New Event</button>
       </div>
@@ -441,7 +445,7 @@ function renderView() {
               <button class="btn btn-ghost btn-sm" data-inspect="${ev.id}">Inspect Card</button>
             </div>
           </article>
-        `).join('') : `<div class="card"><p class="muted" style="margin:0;">No events published yet. Click <strong>+ Publish New Event</strong> to create your first card.</p></div>`}
+        `).join('') : `<p class="muted">No events published yet. Click Publish New Event to create your first card.</p>`}
       </div>
     `;
     $('dashCreateBtn').onclick = () => navigate('create-event');
@@ -452,8 +456,8 @@ function renderView() {
 
   if (state.view === 'create-event') {
     root.innerHTML = `
-      <div class="panel" style="max-width:780px;">
-        <div class="section-head">
+      <div class="form-plain">
+        <div class="page-head">
           <h2>Publish Event Card</h2>
           <button class="btn btn-ghost btn-sm" id="cancelCreateBtn">← Back</button>
         </div>
@@ -491,78 +495,70 @@ function renderView() {
     const { event: ev, applications, tasks } = state.manageData;
     const hired = applications.filter((a) => a.status === 'hired');
     root.innerHTML = `
-      <div class="section-head">
+      <div class="page-head">
         <div>
           <button class="btn btn-ghost btn-sm" id="backMgrBtn">← My Events</button>
           <h2 style="margin-top:10px;">${escapeHtml(ev.title)}</h2>
-          <div class="meta-row">
+          <div class="meta-row" style="margin-top:6px;">
             <span class="pill pill-lime">Hired Roster: ${hired.length} / ${ev.volunteers_needed}</span>
             <span class="pill pill-cyan">Interested: ${applications.length}</span>
           </div>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom:20px;">
-        <h3 style="margin:0 0 8px;">Hired Volunteers Roster</h3>
-        ${hired.length ? `
-          <div class="grid-cards">
-            ${hired.map((v) => `
-              <div class="card" style="background:var(--surface-2);">
-                <strong>${escapeHtml(v.name)}</strong>
-                <div class="muted" style="font-size:0.86rem;">📞 ${escapeHtml(v.phone || 'Unlocked')} · ${escapeHtml(v.email)}</div>
-                <div class="muted" style="font-size:0.85rem;">Skills: ${escapeHtml(v.skills || '—')}</div>
-              </div>
-            `).join('')}
+      <h3>Hired Volunteers Roster</h3>
+      <div class="grid-cards" style="margin-bottom:24px;">
+        ${hired.length ? hired.map((v) => `
+          <div class="card">
+            <strong>${escapeHtml(v.name)}</strong>
+            <div class="muted" style="font-size:0.86rem;">📞 ${escapeHtml(v.phone || 'Unlocked')} · ${escapeHtml(v.email)}</div>
+            <div class="muted" style="font-size:0.85rem;">Skills: ${escapeHtml(v.skills || '—')}</div>
           </div>
-        ` : `<p class="muted" style="margin:0;">No volunteers hired yet.</p>`}
+        `).join('') : `<p class="muted">No volunteers hired yet.</p>`}
       </div>
 
-      <div class="card" style="margin-bottom:20px;">
-        <h3 style="margin:0 0 8px;">Interested Volunteers & Mutual Phone Unlock</h3>
-        ${applications.length ? `
-          <div class="grid-cards">
-            ${applications.map((a) => `
-              <div class="card" style="background:var(--surface-2);">
-                <div style="display:flex;justify-content:space-between;gap:8px;">
-                  <strong>${escapeHtml(a.name)}</strong>
-                  ${statusPill(a.status)}
-                </div>
-                <div class="muted" style="font-size:0.86rem;">Skills: ${escapeHtml(a.skills || '—')} · ${escapeHtml(a.availability || '')}</div>
-                ${a.note ? `<div class="muted" style="font-size:0.85rem;">Note: "${escapeHtml(a.note)}"</div>` : ''}
-                ${a.phone
-                  ? `<div class="pill pill-cyan">📞 Unlocked Phone: ${escapeHtml(a.phone)}</div>`
-                  : `<div class="muted" style="font-size:0.84rem;">Click <strong>Interested</strong> to exchange & unlock phone number.</div>`}
-                <div class="card-actions">
-                  <button class="btn btn-cyan btn-sm" data-act="interest" data-app="${a.id}">Interested (Unlock)</button>
-                  <button class="btn btn-lime btn-sm" data-act="hire" data-app="${a.id}">Hire</button>
-                  <button class="btn btn-coral btn-sm" data-act="reject" data-app="${a.id}">Reject</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : `<p class="muted" style="margin:0;">No volunteers have marked interest yet.</p>`}
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Event Task Sheet (Manager-Controlled)</h3>
-        <form id="addTaskForm" class="form-grid" style="margin-bottom:12px;">
-          <div class="field"><label>Task Title</label><input name="title" required placeholder="Set up registration desk" /></div>
-          <div class="field"><label>Deadline / Slot</label><input name="deadline" placeholder="8:30 AM" /></div>
-          <div class="field full"><label>Description</label><input name="description" placeholder="Verify IDs and hand out badges" /></div>
-          <div class="field full"><button class="btn btn-lime btn-sm" type="submit">+ Add Task to Sheet</button></div>
-        </form>
-        <div class="task-list">
-          ${tasks.length ? tasks.map((t) => `
-            <div class="task-row">
-              <div>
-                <strong>${escapeHtml(t.title)}</strong>
-                ${t.description ? `<div class="muted" style="font-size:0.85rem;">${escapeHtml(t.description)}</div>` : ''}
-                <span class="pill" style="margin-top:6px;">${escapeHtml(t.deadline || 'No deadline')} · ${t.completed_count} hired completed</span>
-              </div>
-              <button class="btn btn-ghost btn-sm" data-del-task="${t.id}">Delete</button>
+      <hr class="hero-rule" />
+      <h3>Interested Volunteers & Mutual Phone Unlock</h3>
+      <div class="grid-cards" style="margin-bottom:24px;">
+        ${applications.length ? applications.map((a) => `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <strong>${escapeHtml(a.name)}</strong>
+              ${statusPill(a.status)}
             </div>
-          `).join('') : `<p class="muted">No tasks added yet.</p>`}
-        </div>
+            <div class="muted" style="font-size:0.86rem;">Skills: ${escapeHtml(a.skills || '—')} · ${escapeHtml(a.availability || '')}</div>
+            ${a.note ? `<div class="muted" style="font-size:0.85rem;">Note: "${escapeHtml(a.note)}"</div>` : ''}
+            ${a.phone
+              ? `<div class="pill pill-cyan">📞 Unlocked Phone: ${escapeHtml(a.phone)}</div>`
+              : `<div class="muted" style="font-size:0.84rem;">Click Interested to exchange & unlock phone number.</div>`}
+            <div class="card-actions">
+              <button class="btn btn-cyan btn-sm" data-act="interest" data-app="${a.id}">Interested (Unlock)</button>
+              <button class="btn btn-lime btn-sm" data-act="hire" data-app="${a.id}">Hire</button>
+              <button class="btn btn-coral btn-sm" data-act="reject" data-app="${a.id}">Reject</button>
+            </div>
+          </div>
+        `).join('') : `<p class="muted">No volunteers have marked interest yet.</p>`}
+      </div>
+
+      <hr class="hero-rule" />
+      <h3>Event Task Sheet (Manager-Controlled)</h3>
+      <form id="addTaskForm" class="form-grid" style="margin-bottom:14px;">
+        <div class="field"><label>Task Title</label><input name="title" required placeholder="Set up registration desk" /></div>
+        <div class="field"><label>Deadline / Slot</label><input name="deadline" placeholder="8:30 AM" /></div>
+        <div class="field full"><label>Description</label><input name="description" placeholder="Verify IDs and hand out badges" /></div>
+        <div class="field full"><button class="btn btn-lime btn-sm" type="submit">+ Add Task to Sheet</button></div>
+      </form>
+      <div class="task-list">
+        ${tasks.length ? tasks.map((t) => `
+          <div class="task-row">
+            <div>
+              <strong>${escapeHtml(t.title)}</strong>
+              ${t.description ? `<div class="muted" style="font-size:0.85rem;">${escapeHtml(t.description)}</div>` : ''}
+              <span class="pill" style="margin-top:6px;">${escapeHtml(t.deadline || 'No deadline')} · ${t.completed_count} hired completed</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-del-task="${t.id}">Delete</button>
+          </div>
+        `).join('') : `<p class="muted">No tasks added yet.</p>`}
       </div>
     `;
     $('backMgrBtn').onclick = () => navigate('manager-dash');
@@ -608,8 +604,8 @@ function renderView() {
   if (state.view === 'profile') {
     const u = state.user;
     root.innerHTML = `
-      <div class="panel">
-        <div class="section-head">
+      <div class="form-plain">
+        <div class="page-head">
           <h2>Profile Settings</h2>
           <span class="pill ${u.role === 'manager' ? 'pill-coral' : 'pill-lime'}">${escapeHtml(u.role)}</span>
         </div>
