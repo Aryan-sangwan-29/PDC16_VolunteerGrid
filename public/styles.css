@@ -150,7 +150,7 @@ body.light-theme .bg-grid {
 .card-title { margin: 0; font-size: 1.18rem; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
 
-.form-plain { max-width: 760px; }
+.form-plain { max-width: 820px; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field.full { grid-column: 1 / -1; }
@@ -161,19 +161,64 @@ body.light-theme .bg-grid {
 }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--lime); }
 
-.task-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+/* Dedicated Task Sheet Div Container */
+.sheet-div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 12px;
+}
+.sheet-header-div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+.task-list { display: flex; flex-direction: column; padding: 12px; gap: 10px; }
 .task-row {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  border-bottom: 1px solid var(--border); padding: 12px 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
 }
 .task-check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
 .task-check input { width: 18px; height: 18px; accent-color: var(--lime); cursor: pointer; }
 
-.cert-preview {
-  margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 16px; background: var(--surface);
+/* Standalone White & Black Certificate Sheet */
+.cert-sheet-wrap {
+  margin-top: 18px;
+  background: #FFFFFF;
+  color: #111111;
+  border: 2px solid #111111;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
-.cert-preview canvas { width: 100%; max-width: 820px; height: auto; border-radius: 10px; display: block; margin-top: 10px; }
+.cert-sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #D4D4D4;
+}
+.cert-sheet-wrap canvas {
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  display: block;
+  margin: 14px auto 0;
+  border: 1px solid #111111;
+  background: #FFFFFF;
+}
 
 .toast {
   position: fixed; right: 20px; bottom: 20px; z-index: 50;

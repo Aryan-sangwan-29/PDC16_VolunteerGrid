@@ -76,7 +76,7 @@ function renderChrome() {
     nav.innerHTML = `
       <button class="nav-btn ${state.view === 'events' ? 'active' : ''}" data-nav="events">Events Board</button>
       <button class="nav-btn ${state.view === 'my-apps' ? 'active' : ''}" data-nav="my-apps">My Applications</button>
-      <button class="nav-btn ${state.view === 'accepted' ? 'active' : ''}" data-nav="accepted">Accepted / Hired</button>
+      <button class="nav-btn ${state.view === 'accepted' ? 'active' : ''}" data-nav="accepted">Accepted / Certificates</button>
       <button class="nav-btn ${state.view === 'profile' ? 'active' : ''}" data-nav="profile">Profile</button>
     `;
     authBox.innerHTML = `
@@ -158,6 +158,7 @@ function statusPill(status) {
   return '<span class="pill pill-amber">Pending</span>';
 }
 
+/* Large White & Black Formal Volunteering Completion Certificate (Volunteer-only) */
 function drawCertificateCanvas({ volunteerName, eventTitle, orgName, eventDate, certId }) {
   const canvas = $('certCanvas');
   if (!canvas) return;
@@ -165,77 +166,115 @@ function drawCertificateCanvas({ volunteerName, eventTitle, orgName, eventDate, 
   const w = canvas.width;
   const h = canvas.height;
 
-  const grad = ctx.createLinearGradient(0, 0, w, h);
-  grad.addColorStop(0, '#0A0F0D');
-  grad.addColorStop(1, '#14221C');
-  ctx.fillStyle = grad;
+  ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = '#A3E635';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(24, 24, w - 48, h - 48);
+  // Outer & inner formal black borders
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(36, 36, w - 72, h - 72);
 
-  ctx.strokeStyle = '#FF6B4A';
   ctx.lineWidth = 2;
-  ctx.strokeRect(38, 38, w - 76, h - 76);
+  ctx.strokeRect(56, 56, w - 112, h - 112);
 
-  ctx.fillStyle = '#A3E635';
-  ctx.font = 'bold 20px "JetBrains Mono", monospace';
+  // Corner marks
+  ctx.fillStyle = '#111111';
+  ctx.font = '700 18px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('VOLUNTEERGRID · OFFICIAL CONTRIBUTION CERTIFICATE', w / 2, 105);
+  ctx.fillText('VOLUNTEERGRID · OFFICIAL RECORD', w / 2, 130);
 
-  ctx.fillStyle = '#F2F7F4';
-  ctx.font = 'bold 46px "Space Grotesk", sans-serif';
-  ctx.fillText('Certificate of Volunteering', w / 2, 175);
+  ctx.font = '700 62px Georgia, "Times New Roman", serif';
+  ctx.fillText('CERTIFICATE OF COMPLETION', w / 2, 225);
 
-  ctx.fillStyle = '#93A89E';
-  ctx.font = '22px "Space Grotesk", sans-serif';
-  ctx.fillText('This proudly certifies that', w / 2, 235);
+  ctx.font = '600 24px "Space Grotesk", sans-serif';
+  ctx.fillStyle = '#333333';
+  ctx.fillText('VOLUNTEERING & PARTICIPATION', w / 2, 272);
 
-  ctx.fillStyle = '#38BDF8';
-  ctx.font = 'bold 42px "Space Grotesk", sans-serif';
-  ctx.fillText(volunteerName || 'Volunteer', w / 2, 295);
+  // Divider line
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(w / 2 - 220, 305);
+  ctx.lineTo(w / 2 + 220, 305);
+  ctx.stroke();
 
-  ctx.fillStyle = '#F2F7F4';
-  ctx.font = '23px "Space Grotesk", sans-serif';
-  ctx.fillText(`has completed volunteering for "${eventTitle}"`, w / 2, 355);
+  ctx.fillStyle = '#222222';
+  ctx.font = '26px Georgia, "Times New Roman", serif';
+  ctx.fillText('This certificate is proudly presented to', w / 2, 370);
 
-  ctx.fillStyle = '#FF6B4A';
-  ctx.font = 'bold 24px "Space Grotesk", sans-serif';
-  ctx.fillText(`Organization: ${orgName}`, w / 2, 405);
+  ctx.fillStyle = '#000000';
+  ctx.font = 'bold 58px Georgia, "Times New Roman", serif';
+  ctx.fillText(volunteerName || 'Volunteer', w / 2, 452);
 
-  ctx.fillStyle = '#93A89E';
-  ctx.font = '18px "JetBrains Mono", monospace';
-  ctx.fillText(`Event Date: ${eventDate || 'Completed'}   |   Certificate ID: ${certId}`, w / 2, 480);
+  ctx.beginPath();
+  ctx.moveTo(w / 2 - 310, 476);
+  ctx.lineTo(w / 2 + 310, 476);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1A1A1A';
+  ctx.font = '26px "Space Grotesk", sans-serif';
+  ctx.fillText(`For successfully completing volunteering & participation in`, w / 2, 540);
+
+  ctx.fillStyle = '#000000';
+  ctx.font = 'bold 38px Georgia, "Times New Roman", serif';
+  ctx.fillText(`"${eventTitle}"`, w / 2, 602);
+
+  ctx.fillStyle = '#222222';
+  ctx.font = '24px "Space Grotesk", sans-serif';
+  ctx.fillText(`Conducted by: ${orgName}   ·   Date: ${eventDate || 'Completed'}`, w / 2, 665);
+
+  // Bottom signature & seal blocks
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(150, 785);
+  ctx.lineTo(430, 785);
+  ctx.moveTo(w - 430, 785);
+  ctx.lineTo(w - 150, 785);
+  ctx.stroke();
+
+  ctx.fillStyle = '#111111';
+  ctx.font = '600 18px "JetBrains Mono", monospace';
+  ctx.fillText('ISSUED BY VOLUNTEERGRID', 290, 818);
+  ctx.fillText(`CERT ID: ${certId}`, w - 290, 818);
+
+  // Center monochrome seal
+  ctx.beginPath();
+  ctx.arc(w / 2, 775, 52, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.font = '700 16px "JetBrains Mono", monospace';
+  ctx.fillText('VERIFIED', w / 2, 772);
+  ctx.font = '600 13px "JetBrains Mono", monospace';
+  ctx.fillText('VOLUNTEER', w / 2, 792);
 }
 
-function renderCertificateBlock() {
+function renderVolunteerCertificateSheet() {
   if (!state.certTarget) return '';
   return `
-    <div class="cert-preview">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <div class="cert-sheet-wrap">
+      <div class="cert-sheet-top">
         <div>
-          <span class="pill pill-lime">Digital Certificate Ready</span>
-          <strong style="margin-left:8px;">${escapeHtml(state.certTarget.eventTitle)}</strong>
+          <strong style="color:#111111;font-size:1.05rem;">Completion & Volunteering Certificate — ${escapeHtml(state.certTarget.eventTitle)}</strong>
+          <div style="color:#444444;font-size:0.86rem;">White & Black Formal Print Sheet</div>
         </div>
         <div class="inline-actions" style="margin:0;">
-          <button class="btn btn-lime btn-sm" id="downloadCertBtn">Download PNG Certificate</button>
-          <button class="btn btn-ghost btn-sm" id="closeCertBtn">Close</button>
+          <button class="btn btn-sm" style="background:#111111;color:#FFFFFF;" id="downloadCertBtn">Download Certificate PNG</button>
+          <button class="btn btn-sm" style="background:#FFFFFF;color:#111111;border:1px solid #111111;" id="closeCertBtn">Close</button>
         </div>
       </div>
-      <canvas id="certCanvas" width="1120" height="560"></canvas>
+      <canvas id="certCanvas" width="1408" height="960"></canvas>
     </div>
   `;
 }
 
-function bindCertificateBlock() {
+function bindVolunteerCertificateSheet() {
   if (!state.certTarget) return;
   drawCertificateCanvas(state.certTarget);
   $('closeCertBtn').onclick = () => { state.certTarget = null; renderView(); };
   $('downloadCertBtn').onclick = () => {
     const canvas = $('certCanvas');
     const a = document.createElement('a');
-    a.download = `VolunteerGrid-Certificate-${state.certTarget.certId}.png`;
+    a.download = `Certificate-of-Completion-${state.certTarget.certId}.png`;
     a.href = canvas.toDataURL('image/png');
     a.click();
     showToast('Certificate downloaded!');
@@ -255,14 +294,14 @@ function renderView() {
           Inspect full event briefs, mark interest, unlock phone numbers only after mutual confirmation, and track live task sheets.
         </p>
         <p class="hero-copy">
-          Managers publish roles with mode, pay-scale, and headcount. Volunteers apply, get called after mutual interest, toggle Completed / Not Completed tasks, and download certificates.
+          Managers publish roles with mode, pay-scale, and headcount. Volunteers apply, get called after mutual interest, toggle Completed / Not Completed tasks, and download their completion certificate.
         </p>
         <hr class="hero-rule" />
         <div class="role-grid">
           <div class="role-box volunteer-box">
             <span class="pill pill-lime">Volunteer</span>
             <h2>Volunteer Access</h2>
-            <p>Browse live events, inspect full briefs, mark Interested, view Accepted / Hired events, update task sheets, and download certificates.</p>
+            <p>Browse live events, inspect full briefs, mark Interested, view Accepted events, update task sheets, and download certificates.</p>
             <div class="inline-actions">
               <button class="btn btn-lime" id="heroVolOpen">Open Volunteer Login & Signup</button>
             </div>
@@ -270,7 +309,7 @@ function renderView() {
           <div class="role-box manager-box">
             <span class="pill pill-coral">Manager / Hirer</span>
             <h2>Hirer / Manager Access</h2>
-            <p>Publish event cards, manage Requests, Approvals, and Task Manager tabs, and issue volunteering certificates.</p>
+            <p>Publish event cards, manage Requests, Approvals, and Task Manager tabs in a structured sheet.</p>
             <div class="inline-actions">
               <button class="btn btn-coral" id="heroMgrOpen">Open Manager Login & Signup</button>
             </div>
@@ -460,24 +499,28 @@ function renderView() {
         ` : ''}
 
         ${tasks && tasks.length ? `
-          <hr class="hero-rule" />
-          <h3>Event Task Sheet</h3>
-          <div class="task-list">
-            ${tasks.map((t) => `
-              <div class="task-row">
-                <div>
-                  <strong>${escapeHtml(t.title)}</strong>
-                  ${t.description ? `<div class="muted" style="font-size:0.86rem;">${escapeHtml(t.description)}</div>` : ''}
-                  ${t.deadline ? `<div class="pill" style="margin-top:6px;">⏰ ${escapeHtml(t.deadline)}</div>` : ''}
+          <div class="sheet-div" style="margin-top:24px;">
+            <div class="sheet-header-div">
+              <span>Event Task Sheet</span>
+              <span class="pill">${tasks.length} Tasks</span>
+            </div>
+            <div class="task-list">
+              ${tasks.map((t) => `
+                <div class="task-row">
+                  <div>
+                    <strong>${escapeHtml(t.title)}</strong>
+                    ${t.description ? `<div class="muted" style="font-size:0.86rem;">${escapeHtml(t.description)}</div>` : ''}
+                    ${t.deadline ? `<div class="pill" style="margin-top:6px;">⏰ ${escapeHtml(t.deadline)}</div>` : ''}
+                  </div>
+                  ${isVol && application?.status === 'hired' ? `
+                    <label class="task-check">
+                      <input type="checkbox" data-task="${t.id}" ${t.completed ? 'checked' : ''} />
+                      <span>${t.completed ? 'Completed' : 'Not Completed'}</span>
+                    </label>
+                  ` : `<span class="pill">${t.completed_count ?? 0} completed</span>`}
                 </div>
-                ${isVol && application?.status === 'hired' ? `
-                  <label class="task-check">
-                    <input type="checkbox" data-task="${t.id}" ${t.completed ? 'checked' : ''} />
-                    <span>${t.completed ? 'Completed' : 'Not Completed'}</span>
-                  </label>
-                ` : `<span class="pill">${t.completed_count ?? 0} completed</span>`}
-              </div>
-            `).join('')}
+              `).join('')}
+            </div>
           </div>
         ` : ''}
       </div>
@@ -546,12 +589,12 @@ function renderView() {
     root.innerHTML = `
       <div class="page-head">
         <div>
-          <h2>Accepted / Hired Events</h2>
-          <p class="prose-block" style="margin:6px 0 0;">Open your Task Sheet and download your Digital Certificate once volunteering is complete.</p>
+          <h2>Accepted Events & Certificates</h2>
+          <p class="prose-block" style="margin:6px 0 0;">Open your Task Sheet or download your formal white & black Certificate of Completion & Volunteering.</p>
         </div>
       </div>
-      ${renderCertificateBlock()}
-      <div class="grid-cards" style="margin-top:16px;">
+      ${renderVolunteerCertificateSheet()}
+      <div class="grid-cards" style="margin-top:18px;">
         ${hiredApps.length ? hiredApps.map((a) => `
           <article class="card">
             <div style="display:flex;justify-content:space-between;gap:8px;">
@@ -563,13 +606,13 @@ function renderView() {
             ${a.manager_phone ? `<div class="pill pill-cyan">📞 ${escapeHtml(a.manager_name)} · ${escapeHtml(a.manager_phone)}</div>` : ''}
             <div class="card-actions">
               <button class="btn btn-ghost btn-sm" data-inspect="${a.event_id}">Open Task Sheet</button>
-              <button class="btn btn-lime btn-sm" data-cert="${a.event_id}">Digital Certificate</button>
+              <button class="btn btn-lime btn-sm" data-cert="${a.event_id}">Certificate of Completion</button>
             </div>
           </article>
         `).join('') : `<p class="muted">No accepted/hired events yet.</p>`}
       </div>
     `;
-    bindCertificateBlock();
+    bindVolunteerCertificateSheet();
     root.querySelectorAll('[data-inspect]').forEach((b) => b.onclick = () => navigate('inspect', Number(b.dataset.inspect)));
     root.querySelectorAll('[data-cert]').forEach((b) => {
       b.onclick = () => {
@@ -679,8 +722,6 @@ function renderView() {
         <button class="tab-btn ${state.manageTab === 'tasks' ? 'active' : ''}" data-tab="tasks">Task Manager (${tasks.length})</button>
       </div>
 
-      ${renderCertificateBlock()}
-
       ${state.manageTab === 'requests' ? `
         <div class="grid-cards">
           ${applications.length ? applications.map((a) => `
@@ -712,7 +753,6 @@ function renderView() {
               <div class="muted" style="font-size:0.86rem;">📞 ${escapeHtml(v.phone || 'Unlocked')} · ${escapeHtml(v.email)}</div>
               <div class="muted" style="font-size:0.85rem;">Skills: ${escapeHtml(v.skills || '—')}</div>
               <div class="card-actions">
-                <button class="btn btn-lime btn-sm" data-issue-cert="${v.volunteer_id}">Generate Certificate</button>
                 <button class="btn btn-coral btn-sm" data-act="reject" data-app="${v.id}">Un-hire / Reject</button>
               </div>
             </div>
@@ -721,28 +761,35 @@ function renderView() {
       ` : ''}
 
       ${state.manageTab === 'tasks' ? `
-        <form id="addTaskForm" class="form-grid" style="margin-bottom:16px;">
-          <div class="field"><label>Task Title</label><input name="title" required placeholder="Set up registration desk" /></div>
-          <div class="field"><label>Deadline / Slot</label><input name="deadline" placeholder="8:30 AM" /></div>
-          <div class="field full"><label>Description</label><input name="description" placeholder="Verify IDs and hand out badges" /></div>
-          <div class="field full"><button class="btn btn-lime btn-sm" type="submit">+ Add Task to Sheet</button></div>
-        </form>
-        <div class="task-list">
-          ${tasks.length ? tasks.map((t) => `
-            <div class="task-row">
-              <div>
-                <strong>${escapeHtml(t.title)}</strong>
-                ${t.description ? `<div class="muted" style="font-size:0.85rem;">${escapeHtml(t.description)}</div>` : ''}
-                <span class="pill" style="margin-top:6px;">${escapeHtml(t.deadline || 'No deadline')} · ${t.completed_count}/${hired.length || 0} Completed</span>
-              </div>
-              <button class="btn btn-ghost btn-sm" data-del-task="${t.id}">Delete</button>
+        <div class="sheet-div">
+          <div class="sheet-header-div">
+            <span>Task Manager Sheet</span>
+            <span class="pill pill-lime">${hired.length} Approved Volunteers</span>
+          </div>
+          <div style="padding:16px;">
+            <form id="addTaskForm" class="form-grid" style="margin-bottom:14px;">
+              <div class="field"><label>Task Title</label><input name="title" required placeholder="Set up registration desk" /></div>
+              <div class="field"><label>Deadline / Slot</label><input name="deadline" placeholder="8:30 AM" /></div>
+              <div class="field full"><label>Description</label><input name="description" placeholder="Verify IDs and hand out badges" /></div>
+              <div class="field full"><button class="btn btn-lime btn-sm" type="submit">+ Add Task to Sheet</button></div>
+            </form>
+            <div class="task-list" style="padding:0;">
+              ${tasks.length ? tasks.map((t) => `
+                <div class="task-row">
+                  <div>
+                    <strong>${escapeHtml(t.title)}</strong>
+                    ${t.description ? `<div class="muted" style="font-size:0.85rem;">${escapeHtml(t.description)}</div>` : ''}
+                    <span class="pill" style="margin-top:6px;">${escapeHtml(t.deadline || 'No deadline')} · ${t.completed_count}/${hired.length || 0} Completed</span>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" data-del-task="${t.id}">Delete</button>
+                </div>
+              `).join('') : `<p class="muted">No tasks added yet.</p>`}
             </div>
-          `).join('') : `<p class="muted">No tasks added yet.</p>`}
+          </div>
         </div>
       ` : ''}
     `;
 
-    bindCertificateBlock();
     $('backMgrBtn').onclick = () => navigate('manager-dash');
     root.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.onclick = () => { state.manageTab = btn.dataset.tab; renderView(); };
@@ -757,20 +804,6 @@ function renderView() {
           showToast(`Updated: ${b.dataset.act}`);
           navigate('manage-event', ev.id);
         } catch (err) { showToast(err.message, true); }
-      };
-    });
-    root.querySelectorAll('[data-issue-cert]').forEach((b) => {
-      b.onclick = () => {
-        const v = hired.find((x) => x.volunteer_id === Number(b.dataset.issueCert));
-        if (!v) return;
-        state.certTarget = {
-          volunteerName: v.name,
-          eventTitle: ev.title,
-          orgName: ev.org_name,
-          eventDate: ev.event_date,
-          certId: `VG-${ev.id}-${v.volunteer_id}`
-        };
-        renderView();
       };
     });
     if ($('addTaskForm')) {
