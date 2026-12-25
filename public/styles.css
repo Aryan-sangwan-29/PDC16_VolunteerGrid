@@ -91,8 +91,23 @@ button, input, select, textarea { font-family: inherit; }
   border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
   background: var(--surface); display: flex; flex-direction: column; gap: 12px;
 }
+.role-box.volunteer-box { border-top: 3px solid var(--lime); }
+.role-box.manager-box { border-top: 3px solid var(--coral); }
 .role-box h2 { margin: 0; font-size: 1.35rem; }
 .role-box p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
+
+/* Separate Auth Boxes */
+.auth-split { display: grid; grid-template-columns: repeat(2, minmax(280px, 1fr)); gap: 22px; align-items: start; }
+@media (max-width: 820px) { .auth-split { grid-template-columns: 1fr; } }
+.auth-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 24px; animation: fadeUp 0.25s ease;
+}
+.auth-box.login-box { border-top: 3px solid var(--cyan); }
+.auth-box.signup-box { border-top: 3px solid var(--lime); }
+.auth-box.manager-theme.login-box { border-top-color: var(--amber); }
+.auth-box.manager-theme.signup-box { border-top-color: var(--coral); }
+.auth-box h3 { margin: 8px 0 4px; font-size: 1.35rem; }
 
 /* Plain Sections & Lists */
 .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
@@ -111,14 +126,14 @@ button, input, select, textarea { font-family: inherit; }
 .card-title { margin: 0; font-size: 1.18rem; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
 
-/* Forms (no outer box) */
+/* Forms */
 .form-plain { max-width: 760px; }
-.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field.full { grid-column: 1 / -1; }
 .field label { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
 .field input, .field select, .field textarea {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 10px 12px; color: var(--text); font-size: 0.94rem;
 }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--lime); }

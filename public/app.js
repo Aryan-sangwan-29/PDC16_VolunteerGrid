@@ -2,7 +2,6 @@ const state = {
   user: null,
   view: 'landing',
   authRole: 'volunteer',
-  authMode: 'login',
   events: [],
   selectedEventId: null,
   inspectData: null,
@@ -44,11 +43,11 @@ function renderChrome() {
   if (!state.user) {
     nav.innerHTML = `<button class="nav-btn ${state.view === 'landing' ? 'active' : ''}" data-nav="landing">Home</button>`;
     authBox.innerHTML = `
-      <button class="btn btn-ghost btn-sm" id="topVolBtn">Volunteer Login</button>
-      <button class="btn btn-lime btn-sm" id="topMgrBtn">Manager Login</button>
+      <button class="btn btn-ghost btn-sm" id="topVolBtn">Volunteer Portal</button>
+      <button class="btn btn-lime btn-sm" id="topMgrBtn">Manager Portal</button>
     `;
-    $('topVolBtn').onclick = () => openAuth('volunteer', 'login');
-    $('topMgrBtn').onclick = () => openAuth('manager', 'login');
+    $('topVolBtn').onclick = () => openAuth('volunteer');
+    $('topMgrBtn').onclick = () => openAuth('manager');
   } else if (state.user.role === 'volunteer') {
     nav.innerHTML = `
       <button class="nav-btn ${state.view === 'events' ? 'active' : ''}" data-nav="events">Events Board</button>
@@ -88,9 +87,8 @@ async function logout() {
   showToast('Logged out cleanly.');
 }
 
-function openAuth(role, mode = 'login') {
+function openAuth(role) {
   state.authRole = role;
-  state.authMode = mode;
   state.view = 'auth';
   renderChrome();
   renderView();
@@ -148,85 +146,115 @@ function renderView() {
         </p>
         <hr class="hero-rule" />
         <div class="role-grid">
-          <div class="role-box">
+          <div class="role-box volunteer-box">
             <span class="pill pill-lime">Volunteer</span>
-            <h2>Login as Volunteer</h2>
+            <h2>Volunteer Access</h2>
             <p>Browse live events, inspect full briefs, mark Interested, check status, and update your hired task sheet.</p>
             <div class="inline-actions">
-              <button class="btn btn-lime" id="heroVolLogin">Login as Volunteer</button>
-              <button class="btn btn-ghost" id="heroVolSignup">Create Account</button>
+              <button class="btn btn-lime" id="heroVolOpen">Open Volunteer Login & Signup</button>
             </div>
           </div>
-          <div class="role-box">
+          <div class="role-box manager-box">
             <span class="pill pill-coral">Manager / Hirer</span>
-            <h2>Login as Hirer or Manager</h2>
+            <h2>Hirer / Manager Access</h2>
             <p>Publish event cards, review interested volunteers, exchange numbers, hire or reject, and assign tasks.</p>
             <div class="inline-actions">
-              <button class="btn btn-coral" id="heroMgrLogin">Login as Manager</button>
-              <button class="btn btn-ghost" id="heroMgrSignup">Create Account</button>
+              <button class="btn btn-coral" id="heroMgrOpen">Open Manager Login & Signup</button>
             </div>
           </div>
         </div>
       </section>
     `;
-    $('heroVolLogin').onclick = () => openAuth('volunteer', 'login');
-    $('heroVolSignup').onclick = () => openAuth('volunteer', 'signup');
-    $('heroMgrLogin').onclick = () => openAuth('manager', 'login');
-    $('heroMgrSignup').onclick = () => openAuth('manager', 'signup');
+    $('heroVolOpen').onclick = () => openAuth('volunteer');
+    $('heroMgrOpen').onclick = () => openAuth('manager');
     return;
   }
 
   if (state.view === 'auth') {
-    const isSignup = state.authMode === 'signup';
     const isManager = state.authRole === 'manager';
+    const roleLabel = isManager ? 'Manager / Hirer' : 'Volunteer';
+    const btnClass = isManager ? 'btn-coral' : 'btn-lime';
+    const themeClass = isManager ? 'manager-theme' : '';
+
     root.innerHTML = `
-      <div class="form-plain">
+      <div>
         <div class="page-head">
           <div>
-            <span class="pill ${isManager ? 'pill-coral' : 'pill-lime'}">${isManager ? 'Manager / Hirer' : 'Volunteer'}</span>
-            <h1 style="margin-top:8px;">${isSignup ? 'Create Account' : 'Log In'}</h1>
-            <p class="prose-block" style="margin:6px 0 0;">Enter your credentials to continue into the ${isManager ? 'hiring' : 'volunteer'} workspace.</p>
+            <span class="pill ${isManager ? 'pill-coral' : 'pill-lime'}">${roleLabel} Gate</span>
+            <h1 style="margin-top:8px;">${roleLabel} — Login & Create Account</h1>
+            <p class="prose-block" style="margin:6px 0 0;">Both boxes are separated below so existing ${roleLabel.toLowerCase()} logins and new account registrations stay isolated.</p>
           </div>
-          <button class="btn btn-ghost btn-sm" id="backLandingBtn">← Home</button>
-        </div>
-        <div class="inline-actions" style="margin-bottom:18px;">
-          <button class="btn btn-sm ${!isManager ? 'btn-lime' : 'btn-ghost'}" id="switchVol">Volunteer</button>
-          <button class="btn btn-sm ${isManager ? 'btn-coral' : 'btn-ghost'}" id="switchMgr">Manager / Hirer</button>
-          <button class="btn btn-sm btn-ghost" id="toggleAuthMode">${isSignup ? 'Already registered? Login' : 'New here? Sign up'}</button>
-        </div>
-        <form id="authForm" class="form-grid">
-          ${isSignup ? `
-            <div class="field"><label>Full Name</label><input name="name" required placeholder="Aryan Sangwan" /></div>
-            <div class="field"><label>Phone Number (for mutual unlock)</label><input name="phone" required placeholder="+91 98765 43210" /></div>
-            ${isManager ? `<div class="field full"><label>Organization / Team Name</label><input name="org_name" placeholder="Prera / Campus Collective" /></div>` : ''}
-            ${!isManager ? `
-              <div class="field"><label>Core Skills</label><input name="skills" placeholder="Photography, Stage Ops, Design" /></div>
-              <div class="field"><label>Availability</label><input name="availability" placeholder="Weekends & Evenings" /></div>
-            ` : ''}
-          ` : ''}
-          <div class="field"><label>Email</label><input name="email" type="email" required placeholder="you@example.com" /></div>
-          <div class="field"><label>Password</label><input name="password" type="password" required minlength="6" placeholder="Min 6 characters" /></div>
-          <div class="field full">
-            <button class="btn ${isManager ? 'btn-coral' : 'btn-lime'}" type="submit">${isSignup ? 'Create Account' : 'Login'}</button>
+          <div class="inline-actions" style="margin:0;">
+            <button class="btn btn-sm ${!isManager ? 'btn-lime' : 'btn-ghost'}" id="switchVol">Volunteer Boxes</button>
+            <button class="btn btn-sm ${isManager ? 'btn-coral' : 'btn-ghost'}" id="switchMgr">Manager Boxes</button>
+            <button class="btn btn-ghost btn-sm" id="backLandingBtn">← Home</button>
           </div>
-        </form>
+        </div>
+
+        <div class="auth-split">
+          <div class="auth-box login-box ${themeClass}">
+            <span class="pill pill-cyan">Existing Account</span>
+            <h3>${roleLabel} Login</h3>
+            <p class="muted" style="margin:0 0 16px;font-size:0.9rem;">Sign in with your registered ${roleLabel.toLowerCase()} email and password.</p>
+            <form id="loginForm" class="form-grid">
+              <div class="field full"><label>Email</label><input name="email" type="email" required placeholder="you@example.com" /></div>
+              <div class="field full"><label>Password</label><input name="password" type="password" required minlength="6" placeholder="Your password" /></div>
+              <div class="field full">
+                <button class="btn ${btnClass}" type="submit">Login as ${roleLabel}</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="auth-box signup-box ${themeClass}">
+            <span class="pill ${isManager ? 'pill-coral' : 'pill-lime'}">New Account</span>
+            <h3>Create ${roleLabel} Account</h3>
+            <p class="muted" style="margin:0 0 16px;font-size:0.9rem;">Register a dedicated ${roleLabel.toLowerCase()} profile with phone unlock support.</p>
+            <form id="signupForm" class="form-grid">
+              <div class="field"><label>Full Name</label><input name="name" required placeholder="Aryan Sangwan" /></div>
+              <div class="field"><label>Phone Number</label><input name="phone" required placeholder="+91 98765 43210" /></div>
+              ${isManager
+                ? `<div class="field full"><label>Organization / Team Name</label><input name="org_name" placeholder="Prera / Campus Collective" /></div>`
+                : `
+                  <div class="field"><label>Core Skills</label><input name="skills" placeholder="Photography, Stage Ops, Design" /></div>
+                  <div class="field"><label>Availability</label><input name="availability" placeholder="Weekends & Evenings" /></div>
+                `}
+              <div class="field"><label>Email</label><input name="email" type="email" required placeholder="you@example.com" /></div>
+              <div class="field"><label>Password</label><input name="password" type="password" required minlength="6" placeholder="Min 6 characters" /></div>
+              <div class="field full">
+                <button class="btn ${btnClass}" type="submit">Create ${roleLabel} Account</button>
+              </div>
+            </form>
+          </div>
+        </div>
       </div>
     `;
+
     $('backLandingBtn').onclick = () => { state.view = 'landing'; renderChrome(); renderView(); };
-    $('switchVol').onclick = () => openAuth('volunteer', state.authMode);
-    $('switchMgr').onclick = () => openAuth('manager', state.authMode);
-    $('toggleAuthMode').onclick = () => openAuth(state.authRole, isSignup ? 'login' : 'signup');
-    $('authForm').onsubmit = async (e) => {
+    $('switchVol').onclick = () => openAuth('volunteer');
+    $('switchMgr').onclick = () => openAuth('manager');
+
+    $('loginForm').onsubmit = async (e) => {
       e.preventDefault();
       const fd = Object.fromEntries(new FormData(e.target).entries());
       fd.role = state.authRole;
       try {
-        const res = await api(isSignup ? '/api/auth/signup' : '/api/auth/login', {
-          method: 'POST',
-          body: JSON.stringify(fd)
-        });
+        const res = await api('/api/auth/login', { method: 'POST', body: JSON.stringify(fd) });
         state.user = res.user;
         showToast(`Signed in as ${state.user.name}`);
+        await navigate(state.user.role === 'manager' ? 'manager-dash' : 'events');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    };
+
+    $('signupForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = Object.fromEntries(new FormData(e.target).entries());
+      fd.role = state.authRole;
+      try {
+        const res = await api('/api/auth/signup', { method: 'POST', body: JSON.stringify(fd) });
+        state.user = res.user;
+        showToast(`Account created for ${state.user.name}`);
         await navigate(state.user.role === 'manager' ? 'manager-dash' : 'events');
       } catch (err) {
         showToast(err.message, true);
